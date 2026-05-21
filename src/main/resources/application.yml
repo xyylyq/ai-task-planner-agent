@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: ai-task-planner-agent
+  profiles:
+    active: local
+  ai:
+    model:
+      chat: dashscope
+      embedding: dashscope
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:your-api-key}
+      chat:
+        options:
+          model: qwen-plus
+      embedding:
+        options:
+          model: text-embedding-v2
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        model: ${OLLAMA_CHAT_MODEL:qwen2.5:7b}
+    # Add profile "mcp" to enable the local Stdio AMap MCP client.
+
+server:
+  port: 8124
+  servlet:
+    context-path: /api
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: default
+      paths-to-match: /**
+      packages-to-scan: com.liuyuqi.aitaskplanneragent.controller
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+search-api:
+  api-key: ${SEARCH_API_KEY:your-search-api-key}
+
+logging:
+  level:
+    org.springframework.ai: INFO
+    com.liuyuqi.aitaskplanneragent: INFO
